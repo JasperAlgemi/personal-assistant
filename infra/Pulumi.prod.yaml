@@ -1,0 +1,6 @@
+config:
+  personal-assistant:vmFlavor: ec1.medium
+  personal-assistant:vmImage: Ubuntu 22.04 LTS
+  personal-assistant:sshKeyName: deployer
+  personal-assistant:dbPassword:
+    secure: REPLACE_WITH_ENCRYPTED_VALUE

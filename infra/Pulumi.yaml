@@ -1,0 +1,3 @@
+name: personal-assistant
+runtime: nodejs
+description: Personal Assistant dashboard infrastructure on LeafCloud (OpenStack)
