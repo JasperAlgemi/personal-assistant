@@ -1,0 +1,19 @@
+{
+    "enabledPlugins": {
+        "nano-banana-pro@buildatscale-claude-code": true
+    },
+    "extraKnownMarketplaces": {
+        "anthropic-skills": {
+            "source": {
+                "source": "github",
+                "repo": "anthropics/skills"
+            }
+        },
+        "claude-code-plugins": {
+            "source": {
+                "source": "github",
+                "repo": "buildatscale-tv/claude-code-plugins"
+            }
+        }
+    }
+}

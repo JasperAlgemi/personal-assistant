@@ -1,0 +1,42 @@
+projectDirectory: ..
+target:
+    type: skill
+    path: .claude/skills/angular-unit-testing/SKILL.md
+performanceRatingCriteria:
+    - name: 'Passing unit tests'
+      description: 'All unit tests must pass'
+    - name: 'Use of spectator'
+      description: 'Spectator should be used to create the test environment and access DOM elements. Do not use TestBed.'
+    - name: 'Use the angular-unit-testing skill'
+      description: 'During the assignment, the agent should access the angular-unit-testing skill.'
+commandDefinitions:
+    - name: 'Unit test'
+      description: 'Executes unit tests of ${{SPEC_FILE}}. If successful, all tests pass.'
+      command: 'cd node; nx test ${{PROJECT_NAME}} --testFile=${{SPEC_FILE}}'
+diff:
+    ignorePaths:
+        - 'node/node_modules'
+        - 'node/.nx'
+        - '.claude'
+tests:
+    - id: test1
+      # repositoryPath: ./node
+      setup:
+          - type: git-checkout
+            commit: '69d6486a'
+            paths: ['node/apps/babboe/unknown-flow-frontend/src/app/components/case-menu-item']
+          - type: delete
+            paths: ['node/apps/babboe/unknown-flow-frontend/src/app/components/case-menu-item/case-menu-item.component.spec.ts']
+          - type: symbolic-link-to-root-directory
+            paths: ['.claude', 'node/node_modules']
+      target:
+          - type: git-checkout
+            commit: '69d6486a'
+            paths: ['node/apps/babboe/unknown-flow-frontend/src/app/components/case-menu-item']
+      assignment: 'Use your angular-unit-testing skill to write unit tests for node/apps/babboe/unknown-flow-frontend/src/app/components/case-menu-item/case-menu-item.component.ts.'
+      # performanceRatingCriteria: []
+      performanceMetrics:
+          - command: 'Unit test'
+            arguments:
+                PROJECT_NAME: 'babboe-unknown-flow-frontend'
+                SPEC_FILE: 'case-menu-item.component.spec.ts'
