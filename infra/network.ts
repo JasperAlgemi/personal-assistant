@@ -62,5 +62,5 @@ export function createNetwork() {
     remoteIpPrefix: "0.0.0.0/0",
   });
 
-  return { network, subnet, secGroup };
+  return { networkId: network.id, subnet, secGroup };
 }

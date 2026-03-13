@@ -10,7 +10,7 @@
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx src/db/seed.ts",
-    "docker:build": "docker build -t ghcr.io/jasperalgemi/personal-assistant:latest .",
+    "docker:build": "docker build --platform linux/amd64 -t ghcr.io/jasperalgemi/personal-assistant:latest .",
     "docker:push": "docker push ghcr.io/jasperalgemi/personal-assistant:latest",
     "deploy": "cd infra && pulumi up",
     "deploy:preview": "cd infra && pulumi preview"
